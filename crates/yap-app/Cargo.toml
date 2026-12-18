@@ -1,0 +1,25 @@
+[package]
+name = "yap-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "yaptracker"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+rayon.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# `custom-protocol` mete la interfaz dentro del ejecutable.
+tauri = { version = "2", features = ["custom-protocol", "tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+yap-core = { path = "../yap-core" }
+yap-hud = { path = "../yap-hud" }

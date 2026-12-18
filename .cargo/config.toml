@@ -1,0 +1,5 @@
+# Instrucciones de procesadores de 2015 en adelante (AVX2, BMI, POPCNT). El evaluador
+# de manos va casi el doble de rápido. Un procesador más antiguo no podría abrir el
+# programa: en ese caso, borrar esta línea y recompilar.
+[build]
+rustflags = ["-C", "target-cpu=x86-64-v3"]

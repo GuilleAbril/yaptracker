@@ -1,0 +1,20 @@
+/target
+/data
+*.log
+node_modules/
+/crates/yap-app/gen
+# HUD de serie propios de cada uno (ver crates/yap-core/build.rs)
+/crates/yap-core/local
+# Nada personal: historiales, bases de datos, copias, fotos (llevan nicks) y notas
+*.txt
+*.zip
+*.seg
+*.raw
+*.tsv
+*.png
+!/docs/img/*.png
+/privado
+# Claude Code: copias de trabajo y ajustes de cada uno
+/.claude/worktrees
+/.claude/settings.local.json
+CLAUDE.local.md

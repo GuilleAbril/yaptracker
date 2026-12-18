@@ -1,0 +1,32 @@
+[package]
+name = "yap-hud"
+version.workspace = true
+edition.workspace = true
+
+# Aquí sí hay `unsafe`: es la única forma de hablar con Windows (ventanas, Direct2D).
+# Queda encerrado en este crate; el motor sigue sin él.
+
+[[bin]]
+name = "yap-sim"
+path = "src/bin/yap-sim.rs"
+
+[dependencies]
+windows-numerics = "0.3"
+yap-core = { path = "../yap-core" }
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_UI_Accessibility",
+    "Win32_Graphics_Gdi",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+]

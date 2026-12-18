@@ -1,0 +1,11 @@
+[package]
+name = "yap-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "yap"
+path = "src/main.rs"
+
+[dependencies]
+yap-core = { path = "../yap-core" }
