@@ -1,5 +1,6 @@
 # Al subir una etiqueta `v0.1.0`, compila el instalable aquí, a la vista de todos, y lo deja
-# en un borrador de «Releases». El borrador lo publica una persona.
+# en un borrador de «Releases». El borrador lo publica una persona. Los tests no se repiten:
+# etiquetar solo un commit que ya haya pasado «Pruebas».
 name: Publicar
 on:
   push:
@@ -14,7 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup update stable --no-self-update
-      - run: cargo test --locked
       - run: ./tools/installer.ps1
       - name: Borrador de la versión
         env:

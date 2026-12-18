@@ -44,4 +44,3 @@ Qué hay hecho, qué falta y qué falla. El porqué de las cosas está en
 - Al arrastrar de golpe la barra de una lista muy larga, las filas salen vacías un instante.
 - Con una mesa del reproductor de menos de 560 px, los HUD grandes no caben: sale el del jugador por el
   que pasa el ratón.
-- Los flujos de GitHub (`.github/workflows`) no se han ejecutado todavía.

@@ -1,11 +1,21 @@
+# Revisa el código y pasa los tests al subirlo. Si solo cambian documentos, no hace nada.
+# Compilar desde cero tarda unos 15 minutos; lo compilado se guarda para la vez siguiente.
 name: Pruebas
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**', LICENSE]
   pull_request:
+    paths-ignore: ['**.md', 'docs/**', LICENSE]
+  workflow_dispatch: # a mano, desde la pestaña «Actions»
 
 permissions:
   contents: read
+
+# Si se sube otra cosa mientras tanto, solo interesa lo último.
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   pruebas:
@@ -13,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup update stable --no-self-update; rustup component add clippy rustfmt
+      - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
